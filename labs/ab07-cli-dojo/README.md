@@ -36,3 +36,12 @@ sfc /verifyonly reported: "Windows Resource Protection did not find any integrit
     19: robocopy /? — /mir mirrors the directory tree (including empty subdirectories and purging deleted files), /xf *.txt excludes files matching *.txt, and /log:C:\dojo\robocopy.log writes status output to the specified log file.
 
 ## Five hardest
+[evidence/five-hardest.txt](evidence/five-hardest.txt)-output of challenges 7, 13, 16, 17, and 18.
+
+## What did not work the first time
+
+Started in PowerShell (PS C:\Users\Inzhu Diana>) instead of Command Prompt, so cd /d C:\dojo failed with a positional error and time /t was not recognized. Switched to a standard Command Prompt tab (cmd) and opened a separate Administrator Command Prompt window for Challenges 18 and 20.
+Ran time without /t once, which prompted to enter a new system time instead of only displaying the current time.
+
+## AI use 
+We used AI to understand what powershell prompt we need to write nothing more. 
