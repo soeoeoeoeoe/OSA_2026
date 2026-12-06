@@ -1,0 +1,189 @@
+=== 7: count dll files in System32 === 
+3441
+=== 13: PID listening on port 135 === 
+  TCP    0.0.0.0:135            0.0.0.0:0              LISTENING       1040
+  TCP    [::]:135               [::]:0                 LISTENING       1040
+=== 16: svchost processes and services === 
+
+Image Name                     PID Services                                    
+========================= ======== ============================================
+svchost.exe                    636 BrokerInfrastructure, DcomLaunch, PlugPlay, 
+                                   Power, SystemEventsBroker                   
+svchost.exe                   1040 RpcEptMapper, RpcSs                         
+svchost.exe                   1088 LSM                                         
+svchost.exe                   1232 CryptSvc                                    
+svchost.exe                   1252 BDESVC                                      
+svchost.exe                   1376 NcbService                                  
+svchost.exe                   1384 lmhosts                                     
+svchost.exe                   1420 TimeBrokerSvc                               
+svchost.exe                   1440 AppIDSvc                                    
+svchost.exe                   1520 CoreMessagingRegistrar                      
+svchost.exe                   1612 nsi                                         
+svchost.exe                   1712 netprofm                                    
+svchost.exe                   1852 EventLog                                    
+svchost.exe                   1948 ProfSvc                                     
+svchost.exe                   1972 EventSystem                                 
+svchost.exe                   1980 SysMain                                     
+svchost.exe                   2008 Themes                                      
+svchost.exe                   1028 DispBrokerDesktopSvc                        
+svchost.exe                   2156 SENS                                        
+svchost.exe                   2200 UserManager                                 
+svchost.exe                   2208 Dnscache                                    
+svchost.exe                   2228 Schedule                                    
+svchost.exe                   2268 AudioEndpointBuilder                        
+svchost.exe                   2312 FontCache                                   
+svchost.exe                   2504 Audiosrv                                    
+svchost.exe                   2596 Dhcp                                        
+svchost.exe                   2648 TextInputManagementService                  
+svchost.exe                   2720 DusmSvc                                     
+svchost.exe                   2820 WinHttpAutoProxySvc                         
+svchost.exe                   2904 StateRepository                             
+svchost.exe                   2972 Wcmsvc                                      
+svchost.exe                   3060 ShellHWDetection                            
+svchost.exe                   3156 BFE, mpssvc                                 
+svchost.exe                   3168 LanmanWorkstation                           
+svchost.exe                   3344 DPS                                         
+svchost.exe                   3352 DiagTrack                                   
+svchost.exe                   3360 iphlpsvc                                    
+svchost.exe                   3420 LanmanServer                                
+svchost.exe                   3456 TrkWks                                      
+svchost.exe                   3468 Winmgmt                                     
+svchost.exe                   3512 WpnService                                  
+svchost.exe                   4016 camsvc                                      
+svchost.exe                   4156 WSAIFabricSvc                               
+svchost.exe                   4904 wuauserv                                    
+svchost.exe                   5584 RmSvc                                       
+svchost.exe                   6128 webthreatdefsvc                             
+svchost.exe                   5380 CDPUserSvc_e3056                            
+svchost.exe                   5408 webthreatdefusersvc_e3056                   
+svchost.exe                   5424 WpnUserService_e3056                        
+svchost.exe                   5500 TokenBroker                                 
+svchost.exe                   5892 CDPSvc                                      
+svchost.exe                   4696 Appinfo                                     
+svchost.exe                   6308 cbdhsvc_e3056                               
+svchost.exe                   6364 WdiSystemHost                               
+svchost.exe                   6432 PcaSvc                                      
+svchost.exe                   6556 DisplayEnhancementService                   
+svchost.exe                   5976 UdkUserSvc_e3056                            
+svchost.exe                   7936 LicenseManager                              
+svchost.exe                   9568 SSDPSRV                                     
+svchost.exe                   1364 DoSvc                                       
+svchost.exe                   9716 InventorySvc                                
+svchost.exe                  10004 StorSvc                                     
+svchost.exe                  10036 UsoSvc                                      
+svchost.exe                   8896 whesvc                                      
+svchost.exe                   1228 wscsvc                                      
+svchost.exe                   5288 InstallService                              
+svchost.exe                   7300 lfsvc                                       
+svchost.exe                   5304 NPSMSvc_e3056                               
+svchost.exe                   9376 SstpSvc                                     
+svchost.exe                   1292 DevicesFlowUserSvc_e3056                    
+svchost.exe                   8552 RasMan                                      
+svchost.exe                    812 wuqisvc                                     
+svchost.exe                   8004 gpsvc                                       
+svchost.exe                   4632 ClipSVC                                     
+svchost.exe                   2892 wlidsvc                                     
+=== 17: logs changed in last 7 days === 
+
+"DISM"
+"NetSetup"
+"SetupCleanupTask"
+"Telephony"
+"WinREAgent"
+"CbsPersist_20261031155516.cab"
+"0000000001-0000000000.log"
+"0000000002-0000000000.json"
+"0000000002-0000000000.log"
+"0000000003-0000000000.json"
+"0000000003-0000000000.log"
+"0000000004-0000000000.json"
+"0000000004-0000000000.log"
+"0000000005-0000000000.json"
+"0000000005-0000000000.log"
+"0000000006-0000000000.json"
+"0000000006-0000000000.log"
+"0000000007-0000000000.json"
+"0000000007-0000000000.log"
+"0000000008-0000000000.json"
+"0000000008-0000000000.log"
+"0000000009-0000000000.json"
+"0000000009-0000000000.log"
+"0000000010-0000000000.json"
+"0000000010-0000000000.log"
+"0000000011-0000000000.json"
+"0000000011-0000000000.log"
+"0000000012-0000000000.json"
+"0000000012-0000000000.log"
+"BlueBox.log"
+"UpdateAgent.Old.log"
+"diagerr.xml"
+"diagwrn.xml"
+"setupact.log"
+"setuperr.log"
+"SIH.20261102.225550.090.1.etl"
+"SIH.20261114.091444.531.1.etl"
+"SIH.20261117.062359.148.1.etl"
+"waasmedic.20261031_153046_800.etl"
+"waasmedic.20261031_154244_930.etl"
+"waasmedic.20261031_154414_274.etl"
+"waasmedic.20261031_154655_120.etl"
+"waasmedic.20261031_155156_808.etl"
+"waasmedic.20261031_155659_928.etl"
+"waasmedic.20261031_155912_217.etl"
+"waasmedic.20261031_160312_936.etl"
+"waasmedic.20261031_160528_146.etl"
+"waasmedic.20261031_161025_216.etl"
+"waasmedic.20261031_161539_767.etl"
+"waasmedic.20261031_161713_984.etl"
+"waasmedic.20261031_162246_670.etl"
+"waasmedic.20261031_162406_153.etl"
+"waasmedic.20261031_162947_978.etl"
+"waasmedic.20261031_164219_635.etl"
+"waasmedic.20261031_164536_403.etl"
+"waasmedic.20261031_164758_467.etl"
+"waasmedic.20261031_172907_222.etl"
+"waasmedic.20261031_174243_712.etl"
+"waasmedic.20261103_065550_325.etl"
+"waasmedic.20261103_065800_158.etl"
+"waasmedic.20261103_070053_905.etl"
+"waasmedic.20261103_071111_147.etl"
+"waasmedic.20261103_072351_378.etl"
+"waasmedic.20261103_081838_953.etl"
+"waasmedic.20261103_081954_687.etl"
+"waasmedic.20261114_171414_117.etl"
+"waasmedic.20261114_171828_696.etl"
+"waasmedic.20261114_171957_913.etl"
+"waasmedic.20261117_142328_916.etl"
+"waasmedic.20261117_142714_074.etl"
+"waasmedic.20261117_143310_648.etl"
+"waasmedic.20261117_143714_811.etl"
+"waasmedic.20261117_143829_236.etl"
+"waasmedic.20261117_144115_532.etl"
+"waasmedic.20261117_144305_465.etl"
+"waasmedic.20261118_183055_543.etl"
+"WindowsUpdate.20261117.062342.954.10.etl"
+"WindowsUpdate.20261117.062342.954.11.etl"
+"WindowsUpdate.20261117.062342.954.12.etl"
+"WindowsUpdate.20261117.062342.954.13.etl"
+"WindowsUpdate.20261117.062342.954.14.etl"
+"WindowsUpdate.20261117.062342.954.15.etl"
+"WindowsUpdate.20261117.062342.954.16.etl"
+"WindowsUpdate.20261117.062342.954.17.etl"
+"WindowsUpdate.20261117.062342.954.18.etl"
+"WindowsUpdate.20261117.062342.954.19.etl"
+"WindowsUpdate.20261117.062342.954.2.etl"
+"WindowsUpdate.20261117.062342.954.20.etl"
+"WindowsUpdate.20261117.062342.954.21.etl"
+"WindowsUpdate.20261117.062342.954.22.etl"
+"WindowsUpdate.20261117.062342.954.23.etl"
+"WindowsUpdate.20261117.062342.954.24.etl"
+"WindowsUpdate.20261117.062342.954.25.etl"
+"WindowsUpdate.20261117.062342.954.3.etl"
+"WindowsUpdate.20261117.062342.954.4.etl"
+"WindowsUpdate.20261117.062342.954.5.etl"
+"WindowsUpdate.20261117.062342.954.6.etl"
+"WindowsUpdate.20261117.062342.954.7.etl"
+"WindowsUpdate.20261117.062342.954.8.etl"
+"WindowsUpdate.20261117.062342.954.9.etl"
+"setuperr.log"
+=== 18: last boot time === 
