@@ -4,6 +4,7 @@ Pair: Diana O + Inzhu · Started: 09:39 AM · Finished: 10:28 AM
 
 
 | * | Challenge |	Command |	Time |
+|---|---|---|---|
 | 1 |	Print the full path of the folder you are in | cd | 09:40 AM |
 | 2 |	Create C:\dojo\a\b\c with one command |	mkdir C:\dojo\a\b\c |	09:40 AM |
 | 3 |	Write today’s date into C:\dojo\info.txt | date /t > C:\dojo\info.txt |	09:41 AM |
@@ -25,3 +26,13 @@ Pair: Diana O + Inzhu · Started: 09:39 AM · Finished: 10:28 AM
 | 19 |	Mirror C:\dojo to C:\dojo-copy, skip *.txt files, and write a log file |	robocopy C:\dojo C:\dojo-copy /mir /xf *.txt /log:C:\dojo\robocopy.log |	10:21 AM |
 | 20 |	Check the protected system files without repairing them, and write what the result means (Administrator) |	sfc /verifyonly |	10:28 AM |
 
+## Challenge 20 Result
+
+sfc /verifyonly reported: "Windows Resource Protection did not find any integrity violations." This means all protected Windows system files match their expected cryptographic hashes and no corrupted or modified OS files were found.
+
+## Read the help
+
+    17: forfiles /? — /p sets the starting path (C:\Windows\Logs), /s searches subdirectories recursively, and /d -7 selects files last modified within the past 7 days.
+    19: robocopy /? — /mir mirrors the directory tree (including empty subdirectories and purging deleted files), /xf *.txt excludes files matching *.txt, and /log:C:\dojo\robocopy.log writes status output to the specified log file.
+
+## Five hardest
