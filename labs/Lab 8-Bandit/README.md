@@ -35,6 +35,6 @@ Permission denied, please try again.
 ``
 
 ## Evidence
-- evidence/script-run-level-5.txt — the script connecting as bandit5
-- evidence/script-run-no-argument.txt — the refusal and its exit code
-- evidence/shellcheck-clean.txt — ShellCheck with no findings
+- [evidence/script-run-level-5.txt](evidence/script-run-level-5.txt) — the script connecting as bandit5
+- [evidence/script-run-no-argument.txt](evidence/script-run-no-argument.txt) — the refusal and its exit code
+- [evidence/shellcheck-clean.txt](evidence/shellcheck-clean.txt) — ShellCheck with no findings
