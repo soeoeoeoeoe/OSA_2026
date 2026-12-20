@@ -1,0 +1,26 @@
+C:\Windows\System32>netsh interface show interface
+
+Admin State    State          Type             Interface Name
+-------------------------------------------------------------------------
+Enabled        Connected      Dedicated        Ethernet
+Disabled       Disconnected   Dedicated        Ethernet 2
+```[cite: 8]
+
+### 6. `evidence/win-nslookup-before.txt`
+```text
+C:\Windows\System32>nslookup google.com
+Server:  UnKnown
+Address:  192.168.0.1
+
+Non-authoritative answer:
+Name:    google.com
+Addresses:  2a00:1450:4010:c09::8a
+          2a00:1450:4010:c09::64
+          2a00:1450:4010:c09::66
+          2a00:1450:4010:c09::71
+          173.194.220.113
+          173.194.220.138
+          173.194.220.139
+          173.194.220.100
+          173.194.220.101
+          173.194.220.102
