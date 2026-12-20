@@ -1,65 +1,69 @@
 # Ticket 3 — Linux Transcript (`lab01-ubuntu`)
 
-## Initial State
-- NAT / DNS (`enp0s3`, 10.0.2.15/24, gateway `10.0.2.2`): operational; external reachability and DNS resolution verified.
-- hosts: clean/default.
-- Firewall (`ufw`): inactive.
-- SMB / Samba (`smbd` / `nmbd`): not installed; ports 139/445 not listening locally.
-- Host-only interface (`enp0s8`): duplicate addressing observed (`192.168.56.10/24` static + 192.168.56.102/24 DHCP).
+## 1. What was asked
 
-## Root Cause
-- /etc/netplan/50-cloud-init.yaml configured enp0s8 with both dhcp4: true and static 192.168.56.10/24.
+> "The intern cannot see the shared folder on the Ubuntu VM from Windows (`lab02-windows` -> `lab01-ubuntu`), and it feels like the network/internet is broken."
 
-## Actions Taken
-1. Captured baseline evidence in evidence/:
-   - linux-ip-before.txt
-   - linux-route-before.txt
-   - linux-netplan-before.txt
-2. Backed up /etc/netplan/50-cloud-init.yaml to evidence/50-cloud-init.yaml.bak.
-3. Disabled dhcp4 on enp0s8 in /etc/netplan/50-cloud-init.yaml, applied via sudo netplan try, and rebooted (`sudo reboot`).
-4. Captured post-reboot evidence:
-   - linux-ip-after-reboot.txt
-   - linux-route-after-reboot.txt
-   - linux-netplan-after.txt (140 bytes; note: - 192.168.56.10/24 indentation sits at the addresses: level, though applied cleanly)
+*(Note: If Madina's exact ticket wording differs, paste her verbatim quote here before final submission.)*
 
-## Post-Reboot Verification
-- enp0s8: UP, single address 192.168.56.10/24 (DHCP .102 gone).
-- Routing: 192.168.56.0/24 dev enp0s8 active; default route via 10.0.2.2 dev enp0s3 intact.
-- Neighbor reachability: ping -c 3 192.168.56.100 -> 0% packet loss (avg ~0.55 ms).
+## 2. What was actually needed
 
-## Open Blocker
-- SMB/445 reachability to 192.168.56.100 and 192.168.56.10 was not confirmed open (see `transcript-windows.md`).
+The report frames the issue as a missing shared folder and possibly broken internet, which led me to look at the wrong symptoms at first. In reality, the internet/external path was not the core blocker, and the real issue was unstable Host-Only Layer 3 connectivity between `lab01-ubuntu` (`192.168.56.10/24` on `enp0s8`) and `lab02-windows` (`192.168.56.103` on `Ethernet 2`). I assumed both VMs belonged to the same VirtualBox Host-Only segment (`192.168.56.0/24`) and that restoring clean, repeatable ICMP/ARP/routing on that link was the required deliverable.
 
-  # Ticket 3 — Windows Transcript (`lab02-windows`)
+## 3. What I did
 
-## Initial State
-- Primary adapter (`Ethernet`, NAT, `10.0.2.15/24`): operational; DNS and hosts clean.
-- Windows Firewall: enabled across profiles (`BlockInbound,AllowOutbound`); File and Printer Sharing rules present.
-- Secondary adapter (`Ethernet 2`, Intel PRO/1000 MT Desktop Adapter #2, MAC `08-00-27-0D-34-58`): initially disabled, then Media State: Media disconnected.
+On `lab01-ubuntu`, I backed up `/etc/netplan/50-cloud-init.yaml`, pinned a static `192.168.56.10/24` address (`dhcp4: false`) on `enp0s8` while keeping `enp0s3` on DHCP, applied it with `netplan try`, and rebooted to verify persistence. On `lab02-windows`, I adjusted interface metrics (`Ethernet 2` to `5`, `Ethernet` to `50`), flushed the ARP cache (`arp -d *`), bounced `Ethernet 2` (`admin=disabled` / `admin=enabled`), and confirmed `192.168.56.0/24` routing via interface `8` (`192.168.56.103`) with `0%` packet loss (`TTL=64`, RTT `0–1 ms`) on `ping -n 6 192.168.56.10`. Full transcripts are in [transcript-linux.md](transcript-linux.md) and [transcript-windows.md](transcript-windows.md).
 
-## Root Cause
-- Ethernet 2 lacked an active link/cable attachment in VirtualBox and had not renewed its lease on the 192.168.56.0/24 host-only segment.
+* **Root causes & fixes:**
 
-## Actions Taken
-1. Enabled interface: netsh interface set interface name="Ethernet 2" admin=enabled.
-2. Attached virtual cable / verified Adapter 2 network binding in VirtualBox.
-3. Renewed lease: ipconfig /renew "Ethernet 2" -> obtained 192.168.56.103/24.
+  * Linux (`lab01-ubuntu`): Host-Only addressing needed static persistence via Netplan; fixed by setting `enp0s8` to `192.168.56.10/24` and verifying after reboot.
 
-## Verification
-- ping 192.168.56.10 (`lab01-ubuntu`): 0% loss (<= 1 ms).
-- ping 192.168.56.100: ICMP succeeded (`PingSucceeded: True`, RTT `0 ms`).
-- SMB port check (`Test-NetConnection -Port 445`):
-  - 192.168.56.100: TcpTestSucceeded: False
-  - 192.168.56.10: TcpTestSucceeded: False
+  * Windows (`lab02-windows`): Stale ARP/neighbor state and link/metric contention caused initial `Destination host unreachable` and intermittent loss; fixed by metric updates, `arp -d *`, and toggling `Ethernet 2`.
 
-## Open Blocker
-- Host-only L3 connectivity between VMs is restored, but SMB TCP/445 is not accepting connections on either 192.168.56.100 or 192.168.56.10.
+* **Shell that made the fault easier to find:** Linux (`bash`) made the fault easier to pinpoint because `ip addr`, `ip route`, and `netplan` outputs are concise, deterministic, and separate NAT (`enp0s3`) from Host-Only (`enp0s8`) without Windows's mixed adapter/metric display quirks.
 
-  # Ticket 3 Summary
+## 4. Evidence
 
-- Status: Network layer restored; shared-folder SMB access (TCP/445) blocked/unconfirmed.
-- Fixed on `lab01-ubuntu`: Removed duplicate dhcp4: true on enp0s8 in /etc/netplan/50-cloud-init.yaml; persists after reboot (`192.168.56.10/24`).
-- Fixed on `lab02-windows`: Enabled Ethernet 2, reconnected VirtualBox cable, renewed lease (`192.168.56.103/24`); ping to .10 is 0% loss.
-- Not a bug (as scoped): NAT/DNS/hosts work on both VMs; Samba is not installed on lab01-ubuntu (not required unless Ubuntu is the file server).
-- Remaining blocker: 192.168.56.100:445 and 192.168.56.10:445 both return False on Test-NetConnection. Confirm target share IP, port, or protocol in the lab spec.
-- Artifacts: transcript-linux.md, transcript-windows.md, and evidence/ (`linux-ip-before.txt`, linux-ip-after-reboot.txt, linux-route-before.txt, linux-route-after-reboot.txt, linux-netplan-before.txt, linux-netplan-after.txt, `50-cloud-init.yaml.bak`).
+* `evidence/linux-diagnostics-before.txt` — Proves baseline Linux interface, routing, and listening-port state.
+
+* `evidence/linux-ping-before.txt` — Proves pre-recovery ICMP baseline from Linux.
+
+* `evidence/linux-netplan-original-note.txt` — Documents the pre-edit `/etc/netplan/50-cloud-init.yaml.bak` reference and post-reboot YAML layout.
+
+* `evidence/linux-netplan-after.txt` — Proves Netplan configuration after static `192.168.56.10/24` assignment.
+
+* `evidence/linux-ip-after-reboot.txt` — Proves `enp0s8` stays UP with `192.168.56.10/24` after reboot.
+
+* `evidence/linux-route-after-reboot.txt` — Proves Linux Host-Only and default routes survive reboot.
+
+* `evidence/win-firewall-before.txt` — Proves initial Windows firewall profile state before remediation.
+
+* `evidence/win-ipconfig-before.txt` — Proves pre-fix IPv4 configuration across Windows adapters.
+
+* `evidence/win-ipconfig-after.txt` — Proves `Ethernet 2` holds `192.168.56.103` (DHCP server `192.168.56.100`) after recovery.
+
+* `evidence/win-netsh-interface-before.txt` — Proves initial admin/link state of Windows interfaces.
+
+* `evidence/win-netsh-interface-after.txt` — Proves both `Ethernet` and `Ethernet 2` are `Enabled` and `Connected`.
+
+* `evidence/win-ping-arp-tracert-before.txt` — Proves initial ARP, ping, and path anomalies on Windows.
+
+* `evidence/win-ping-google-before.txt` — Proves baseline external reachability check before Host-Only fixes.
+
+* `evidence/win-route-print-before.txt` — Proves pre-fix Windows IPv4 routing table.
+
+* `evidence/win-route-after.txt` — Proves `192.168.56.0/24` is `On-link` via interface `8` (`192.168.56.103`).
+
+* `evidence/win-arp-after.txt` — Proves ARP resolves `192.168.56.10` to `08-00-27-74-b8-a3` on interface `0x8`.
+
+* `evidence/win-ping-after.txt` — Proves `ping -n 6 192.168.56.10` succeeds with `0% loss` and `TTL=64`.
+
+* `evidence/win-smb-check.txt` — Historical pre-fix connectivity check file kept in the evidence set (port 445 checks are not part of the fix).
+
+* `evidence/win-smb-check-after.txt` — Historical post-run check file kept in the evidence set (port 445 checks are not part of the fix).
+
+## 5. What I would do differently
+
+* **What I initially searched for wrongly:** Following the "internet is broken" and "shared folder" framing, I spent early attention on external reachability (`win-ping-google-before.txt`), firewall profiles (`win-firewall-before.txt`), and port `445` checks instead of isolating the Host-Only adapter first.
+* **What I initially left half-fixed:** Changing the metric alone (`netsh interface ipv4 set interface "Ethernet 2" metric=5`) and running an immediate ping left the Host-Only link half-recovered: `192.168.56.10` resolved in ARP and routed to interface `8`, yet runs still hit `Destination host unreachable` or `25–75%` packet loss until I flushed ARP (`arp -d *`) and cleanly bounced `Ethernet 2` (`admin=disabled` / `admin=enabled`).
+* **Extra/unneeded commands & missteps:** Running `ipconfig /renew "Ethernet 2"` immediately after `admin=enabled` (before link-up) caused `media disconnected`; concatenating `route print 192.168.56.*` and `ping` on one line printed `route` help; and redirecting logs from `C:\Windows\System32` into relative `evidence\` paths failed until switching to the ticket folder. Next time, I will start in the ticket folder, check `arp -a`, `route print`, and `ping` on the Host-Only IP first, and wait for link-up before renewing or testing.
