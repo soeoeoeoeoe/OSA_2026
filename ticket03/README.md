@@ -1,4 +1,4 @@
-# Ticket 3 — Linux Transcript (`lab01-ubuntu`)
+# Ticket 3
 
 ## 1. What was asked
 
