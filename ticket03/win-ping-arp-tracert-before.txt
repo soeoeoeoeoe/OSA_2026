@@ -1,0 +1,40 @@
+C:\Windows\System32>ping 10.0.2.2
+
+Pinging 10.0.2.2 with 32 bytes of data:
+Reply from 10.0.2.2: bytes=32 time<1ms TTL=128
+Reply from 10.0.2.2: bytes=32 time<1ms TTL=128
+Reply from 10.0.2.2: bytes=32 time<1ms TTL=128
+Reply from 10.0.2.2: bytes=32 time<1ms TTL=128
+
+Ping statistics for 10.0.2.2:
+    Packets: Sent = 4, Received = 4, Lost = 0 (0% loss),
+Approximate round trip times in milli-seconds:
+    Minimum = 0ms, Maximum = 0ms, Average = 0ms
+
+C:\Windows\System32>arp -a
+
+Interface: 10.0.2.15 --- 0x3
+  Internet Address      Physical Address      Type
+  10.0.2.2              52-54-00-12-35-00     dynamic
+  10.0.2.255            ff-ff-ff-ff-ff-ff     static
+  224.0.0.22            01-00-5e-00-00-16     static
+  224.0.0.251           01-00-5e-00-00-fb     static
+  224.0.0.252           01-00-5e-00-00-fc     static
+  239.255.255.250       01-00-5e-7f-ff-fa     static
+  255.255.255.255       ff-ff-ff-ff-ff-ff     static
+
+C:\Windows\System32>tracert 8.8.8.8
+
+Tracing route to dns.google [8.8.8.8]
+over a maximum of 30 hops:
+
+  1    92 ms    78 ms    78 ms  dns.google [8.8.8.8]
+
+Trace complete.
+
+C:\Windows\System32>ping 8.8.8.8
+
+Pinging 8.8.8.8 with 32 bytes of data:
+Reply from 8.8.8.8: bytes=32 time=79ms TTL=128
+Reply from 8.8.8.8: bytes=32 time=87ms TTL=128
+Reply from 8.8.8.8: bytes=32 time=81ms TTL=128
