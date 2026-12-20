@@ -24,43 +24,25 @@ On `lab01-ubuntu`, I backed up `/etc/netplan/50-cloud-init.yaml`, pinned a stati
 
 ## 4. Evidence
 
-* `evidence/linux-diagnostics-before.txt` — Proves baseline Linux interface, routing, and listening-port state.
-
-* `evidence/linux-ping-before.txt` — Proves pre-recovery ICMP baseline from Linux.
-
-* `evidence/linux-netplan-original-note.txt` — Documents the pre-edit `/etc/netplan/50-cloud-init.yaml.bak` reference and post-reboot YAML layout.
-
-* `evidence/linux-netplan-after.txt` — Proves Netplan configuration after static `192.168.56.10/24` assignment.
-
-* `evidence/linux-ip-after-reboot.txt` — Proves `enp0s8` stays UP with `192.168.56.10/24` after reboot.
-
-* `evidence/linux-route-after-reboot.txt` — Proves Linux Host-Only and default routes survive reboot.
-
-* `evidence/win-firewall-before.txt` — Proves initial Windows firewall profile state before remediation.
-
-* `evidence/win-ipconfig-before.txt` — Proves pre-fix IPv4 configuration across Windows adapters.
-
-* `evidence/win-ipconfig-after.txt` — Proves `Ethernet 2` holds `192.168.56.103` (DHCP server `192.168.56.100`) after recovery.
-
-* `evidence/win-netsh-interface-before.txt` — Proves initial admin/link state of Windows interfaces.
-
-* `evidence/win-netsh-interface-after.txt` — Proves both `Ethernet` and `Ethernet 2` are `Enabled` and `Connected`.
-
-* `evidence/win-ping-arp-tracert-before.txt` — Proves initial ARP, ping, and path anomalies on Windows.
-
-* `evidence/win-ping-google-before.txt` — Proves baseline external reachability check before Host-Only fixes.
-
-* `evidence/win-route-print-before.txt` — Proves pre-fix Windows IPv4 routing table.
-
-* `evidence/win-route-after.txt` — Proves `192.168.56.0/24` is `On-link` via interface `8` (`192.168.56.103`).
-
-* `evidence/win-arp-after.txt` — Proves ARP resolves `192.168.56.10` to `08-00-27-74-b8-a3` on interface `0x8`.
-
-* `evidence/win-ping-after.txt` — Proves `ping -n 6 192.168.56.10` succeeds with `0% loss` and `TTL=64`.
-
-* `evidence/win-smb-check.txt` — Historical pre-fix connectivity check file kept in the evidence set (port 445 checks are not part of the fix).
-
-* `evidence/win-smb-check-after.txt` — Historical post-run check file kept in the evidence set (port 445 checks are not part of the fix).
+* [`evidence/linux-diagnostics-before.txt`](evidence/linux-diagnostics-before.txt) — Proves baseline Linux interface, routing, and listening-port state.
+* [`evidence/linux-ping-before.txt`](evidence/linux-ping-before.txt) — Proves pre-recovery ICMP baseline from Linux.
+* [`evidence/linux-netplan-original-note.txt`](evidence/linux-netplan-original-note.txt) — Documents the pre-edit `/etc/netplan/50-cloud-init.yaml.bak` reference and post-reboot YAML layout.
+* [`evidence/linux-netplan-after.txt`](evidence/linux-netplan-after.txt) — Proves Netplan configuration after static `192.168.56.10/24` assignment.
+* [`evidence/linux-ip-after-reboot.txt`](evidence/linux-ip-after-reboot.txt) — Proves `enp0s8` stays UP with `192.168.56.10/24` after reboot.
+* [`evidence/linux-route-after-reboot.txt`](evidence/linux-route-after-reboot.txt) — Proves Linux Host-Only and default routes survive reboot.
+* [`evidence/win-firewall-before.txt`](evidence/win-firewall-before.txt) — Proves initial Windows firewall profile state before remediation.
+* [`evidence/win-ipconfig-before.txt`](evidence/win-ipconfig-before.txt) — Proves pre-fix IPv4 configuration across Windows adapters.
+* [`evidence/win-ipconfig-after.txt`](evidence/win-ipconfig-after.txt) — Proves `Ethernet 2` holds `192.168.56.103` (DHCP server `192.168.56.100`) after recovery.
+* [`evidence/win-netsh-interface-before.txt`](evidence/win-netsh-interface-before.txt) — Proves initial admin/link state of Windows interfaces.
+* [`evidence/win-netsh-interface-after.txt`](evidence/win-netsh-interface-after.txt) — Proves both `Ethernet` and `Ethernet 2` are `Enabled` and `Connected`.
+* [`evidence/win-ping-arp-tracert-before.txt`](evidence/win-ping-arp-tracert-before.txt) — Proves initial ARP, ping, and path anomalies on Windows.
+* [`evidence/win-ping-google-before.txt`](evidence/win-ping-google-before.txt) — Proves baseline external reachability check before Host-Only fixes.
+* [`evidence/win-route-print-before.txt`](evidence/win-route-print-before.txt) — Proves pre-fix Windows IPv4 routing table.
+* [`evidence/win-route-after.txt`](evidence/win-route-after.txt) — Proves `192.168.56.0/24` is `On-link` via interface `8` (`192.168.56.103`).
+* [`evidence/win-arp-after.txt`](evidence/win-arp-after.txt) — Proves ARP resolves `192.168.56.10` to `08-00-27-74-b8-a3` on interface `0x8`.
+* [`evidence/win-ping-after.txt`](evidence/win-ping-after.txt) — Proves `ping -n 6 192.168.56.10` succeeds with `0% loss` and `TTL=64`.
+* [`evidence/win-smb-check.txt`](evidence/win-smb-check.txt) — Historical pre-fix connectivity check file kept in the evidence set (port 445 checks are not part of the fix).
+* [`evidence/win-smb-check-after.txt`](evidence/win-smb-check-after.txt) — Historical post-run check file kept in the evidence set (port 445 checks are not part of the fix).
 
 ## 5. What I would do differently
 
