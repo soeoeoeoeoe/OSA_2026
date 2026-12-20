@@ -1,0 +1,8 @@
+vita@lab01-ubuntu:~$ ip addr show enp0s8
+3: enp0s8: <BROADCAST,MULTICAST,UP,LOWER_UP> mtu 1500 qdisc pfifo_fast state UP group default qlen 1000
+    link/ether 08:00:27:74:b8:a3 brd ff:ff:ff:ff:ff:ff
+    altname enx08002774b8a3
+    inet 192.168.56.10/24 brd 192.168.56.255 scope global enp0s8
+       valid_lft forever preferred_lft forever
+    inet6 fe80::a00:27ff:fe74:b8a3/64 scope link proto kernel_ll
+       valid_lft forever preferred_lft forever
