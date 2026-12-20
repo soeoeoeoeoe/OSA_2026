@@ -1,0 +1,24 @@
+C:\Windows\System32>powershell -Command "Test-NetConnection 192.168.56.10 -Port 445; Test-NetConnection 192.168.56.100 -Port 445"
+WARNING: TCP connect to (192.168.56.10 : 445) failed
+WARNING: Ping to 192.168.56.10 failed with status: TimedOut
+
+ComputerName           : 192.168.56.10
+RemoteAddress          : 192.168.56.10
+RemotePort             : 445
+InterfaceAlias         : Ethernet
+SourceAddress          : 10.0.2.15
+PingSucceeded          : False
+PingReplyDetails (RTT) : 0 ms
+TcpTestSucceeded       : False
+
+WARNING: TCP connect to (192.168.56.100 : 445) failed
+ComputerName           : 192.168.56.100
+RemoteAddress          : 192.168.56.100
+RemotePort             : 445
+InterfaceAlias         : Ethernet 2
+SourceAddress          : 192.168.56.103
+PingSucceeded          : True
+PingReplyDetails (RTT) : 0 ms
+TcpTestSucceeded       : False
+
+Note: Samba/SMB is not installed on lab01-ubuntu (port 445 out of scope).
