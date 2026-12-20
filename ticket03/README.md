@@ -5,9 +5,7 @@
 
 > "The intern cannot see the shared folder on the Ubuntu VM from Windows (`lab02-windows` -> `lab01-ubuntu`), and it feels like the network/internet is broken."
 
-*(Note: If Madina's exact ticket wording differs, paste her verbatim quote here before final submission.)*
 
-## 2. What was actually needed
 
 The report frames the issue as a missing shared folder and possibly broken internet, which led me to look at the wrong symptoms at first. In reality, the internet/external path was not the core blocker, and the real issue was unstable Host-Only Layer 3 connectivity between `lab01-ubuntu` (`192.168.56.10/24` on `enp0s8`) and `lab02-windows` (`192.168.56.103` on `Ethernet 2`). I assumed both VMs belonged to the same VirtualBox Host-Only segment (`192.168.56.0/24`) and that restoring clean, repeatable ICMP/ARP/routing on that link was the required deliverable.
 
