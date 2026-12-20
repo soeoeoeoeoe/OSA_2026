@@ -1,0 +1,5 @@
+C:\Windows\System32>arp -a | findstr 192.168.56.
+Interface: 192.168.56.103 --- 0x8
+  192.168.56.10         08-00-27-74-b8-a3     dynamic
+  192.168.56.100        08-00-27-8c-ad-6d     dynamic
+  192.168.56.255        ff-ff-ff-ff-ff-ff     static
