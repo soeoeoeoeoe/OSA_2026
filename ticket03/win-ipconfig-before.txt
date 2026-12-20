@@ -1,0 +1,32 @@
+C:\Windows\System32>ipconfig /all
+
+Windows IP Configuration
+
+   Host Name . . . . . . . . . . . . : DESKTOP-DOP72VO
+   Primary Dns Suffix  . . . . . . . :
+   Node Type . . . . . . . . . . . . : Hybrid
+   IP Routing Enabled. . . . . . . . : No
+   WINS Proxy Enabled. . . . . . . . : No
+
+Ethernet adapter Ethernet:
+
+   Connection-specific DNS Suffix  . :
+   Description . . . . . . . . . . . : Intel(R) PRO/1000 MT Desktop Adapter
+   Physical Address. . . . . . . . . : 08-00-27-BC-A6-B1
+   DHCP Enabled. . . . . . . . . . . : Yes
+   Autoconfiguration Enabled . . . . : Yes
+   IPv6 Address. . . . . . . . . . . : fd17:625c:f037:2:f840:ce1d:a8ce:370e(Preferred)
+   Temporary IPv6 Address. . . . . . : fd17:625c:f037:2:e104:10a9:9e2c:1e3f(Preferred)
+   Link-local IPv6 Address . . . . . : fe80::d234:f432:83bb:c451%3(Preferred)
+   IPv4 Address. . . . . . . . . . . : 10.0.2.15(Preferred)
+   Subnet Mask . . . . . . . . . . . : 255.255.255.0
+   Lease Obtained. . . . . . . . . . : Friday, December 18, 2026 1:13:27 PM
+   Lease Expires . . . . . . . . . . : Saturday, December 19, 2026 1:15:54 PM
+   Default Gateway . . . . . . . . . : fe80::2%3
+                                       10.0.2.2
+   DHCP Server . . . . . . . . . . . : 10.0.2.2
+   DHCPv6 IAID . . . . . . . . . . . : 101187623
+   DHCPv6 Client DUID. . . . . . . . : 00-01-00-01-32-77-F7-96-08-00-27-BC-A6-B1
+   DNS Servers . . . . . . . . . . . : 192.168.0.1
+                                       fd17:625c:f037:2::3
+   NetBIOS over Tcpip. . . . . . . . : Enabled
