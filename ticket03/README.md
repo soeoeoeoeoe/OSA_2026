@@ -1,4 +1,5 @@
 # Ticket 3
+### Pair: Vitalina Shemetova + Jazylbekova Inzhu 6th group
 
 ## 1. What was asked
 
