@@ -7,6 +7,10 @@ From: Madina S. (Accounts) · Subject: internet not working on the new machines
 
 >“The intern cannot open the shared folder and says the internet is broken. I checked on my machine and everything is fine. Both new computers have the problem. It was working on Friday. Please fix today, we have reporting.”
 
+## 2. What was actually needed
+
+The report frames the issue as a missing shared folder and possibly broken internet, which led me to look at the wrong symptoms at first. In reality, the internet/external path was not the core blocker, and the real issue was unstable Host-Only Layer 3 connectivity between lab01-ubuntu (`192.168.56.10/24` on `enp0s8`) and lab02-windows (`192.168.56.103` on `Ethernet 2`). I assumed both VMs belonged to the same VirtualBox Host-Only segment (`192.168.56.0/24`) and that restoring clean, repeatable ICMP/ARP/routing on that link was the required deliverable.
+
 ## 3. What I did
 
 On `lab01-ubuntu`, I backed up `/etc/netplan/50-cloud-init.yaml`, pinned a static `192.168.56.10/24` address (`dhcp4: false`) on `enp0s8` while keeping `enp0s3` on DHCP, applied it with `netplan try`, and rebooted to verify persistence. On `lab02-windows`, I adjusted interface metrics (`Ethernet 2` to `5`, `Ethernet` to `50`), flushed the ARP cache (`arp -d *`), bounced `Ethernet 2` (`admin=disabled` / `admin=enabled`), and confirmed `192.168.56.0/24` routing via interface `8` (`192.168.56.103`) with `0%` packet loss (`TTL=64`, RTT `0–1 ms`) on `ping -n 6 192.168.56.10`. Full transcripts are in [Linux transcript](Linux-Diagnostic-Transcript.md) and [Windows transcript](Windows-Diagnostic-Transcript.md)
