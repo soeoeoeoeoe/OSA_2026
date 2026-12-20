@@ -13,7 +13,7 @@ The report frames the issue as a missing shared folder and possibly broken inter
 
 ## 3. What I did
 
-On `lab01-ubuntu`, I backed up `/etc/netplan/50-cloud-init.yaml`, pinned a static `192.168.56.10/24` address (`dhcp4: false`) on `enp0s8` while keeping `enp0s3` on DHCP, applied it with `netplan try`, and rebooted to verify persistence. On `lab02-windows`, I adjusted interface metrics (`Ethernet 2` to `5`, `Ethernet` to `50`), flushed the ARP cache (`arp -d *`), bounced `Ethernet 2` (`admin=disabled` / `admin=enabled`), and confirmed `192.168.56.0/24` routing via interface `8` (`192.168.56.103`) with `0%` packet loss (`TTL=64`, RTT `0–1 ms`) on `ping -n 6 192.168.56.10`. Full transcripts are in [transcript-linux.md](transcript-linux.md) and [transcript-windows.md](transcript-windows.md).
+On `lab01-ubuntu`, I backed up `/etc/netplan/50-cloud-init.yaml`, pinned a static `192.168.56.10/24` address (`dhcp4: false`) on `enp0s8` while keeping `enp0s3` on DHCP, applied it with `netplan try`, and rebooted to verify persistence. On `lab02-windows`, I adjusted interface metrics (`Ethernet 2` to `5`, `Ethernet` to `50`), flushed the ARP cache (`arp -d *`), bounced `Ethernet 2` (`admin=disabled` / `admin=enabled`), and confirmed `192.168.56.0/24` routing via interface `8` (`192.168.56.103`) with `0%` packet loss (`TTL=64`, RTT `0–1 ms`) on `ping -n 6 192.168.56.10`. Full transcripts are in [Linux transcript](Linux-Diagnostic-Transcript.md) and [Windows transcript](Windows-Diagnostic-Transcript.md)
 
 * **Root causes & fixes:**
 
