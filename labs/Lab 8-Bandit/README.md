@@ -20,10 +20,23 @@ Pair: Jazylbekova Inzhu 6th group
 | 12 → 13 | `xxd -r data.txt > data` (with `file`, `gunzip`, `bunzip2`, `tar -xf` in `/tmp`) | Because `data.txt` is a hexdump of a multi-layered compressed archive, I converted it back to binary with `xxd -r` in a temporary directory and repeatedly checked and unpacked each layer until reaching ASCII text. |
 
 ## The script
-The first ever script was- ``
- ssh bandit0@bandit.labs.overthewire.org -p 2220
- `` that script was there to open Bandit itself.
- The script performs three validation checks before running `ssh`:
+## Commands by level
+
+| Level | Command | Explanation |
+|---|---|---|
+| 0 | `cat readme` | Displays the file's contents. |
+| 1 | `cat ./-` | Reads a file named `-`. The `./` stops `cat` from treating the dash as keyboard input. |
+| 2 | `cat ./*spaces*` | Reads a file with spaces in its name; `*` stands for the rest of the name. |
+| 3 | `ls -a` | Shows hidden files, then `cat` reads the one you found. |
+| 4 | `file inhere/*` | Identifies each file's type; you need the one containing text. |
+| 5 | `find inhere -type f -size 1033c ! -executable` | Looks for a regular file of 1033 bytes that isn't executable. |
+| 6 | `find / -user bandit7 -group bandit6 -size 33c 2>/dev/null` | Searches the whole system by owner, group and a size of 33 bytes; `2>/dev/null` hides error messages. |
+| 7 | `grep "millionth" data.txt` | Prints the line containing `millionth`. |
+| 8 | `sort data.txt \| uniq -u` | Sorts the lines and keeps only the one that isn't repeated. |
+| 9 | `strings data.txt \| grep "=="` | Extracts readable text and keeps the lines with `==`. |
+| 10 | `base64 -d data.txt` | Decodes Base64. |
+| 11 | `tr 'A-Za-z' 'N-ZA-Mn-za-m' < data.txt` | Shifts each letter by 13 positions (ROT13). |
+| 12 | `xxd -r data.txt > data` | Turns a hex dump back into a file. Then use `file` to check the compression type and unpack it (`gunzip`, `bunzip2`, `tar -xf`) until you get plain text. |
 1. **Argument count (`$# -ne 1`):** Ensures exactly one argument is passed, printing a usage message to `stderr` and exiting with status `1` if missing or extra arguments are given.
 2. **Numeric format (`^[0-9]+$`):** Verifies the input consists strictly of digits so invalid text like `abc` is rejected cleanly before building the username.
 3. This script replaces repeatedly typing the manual connection command `ssh banditN@bandit.labs.overthewire.org -p 2220` after completing every level in the table above.
