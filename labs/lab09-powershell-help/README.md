@@ -103,4 +103,4 @@
 PowerShell help was harder for me, mainly because it is very long. When I used Get-Help with | more or -Parameter *, there were so many lines that it was difficult to find the one parameter I needed. For example, I could not find the Stop-Service parameter for dependent services at first. It became easier when I asked for one parameter only, with Get-Help Stop-Service -Parameter Force. CMD help for dir was shorter, but sc stop /? gave me an error instead of help. PowerShell also let me check what a command returns with Get-Member.
 
 ## AI usage
-I used an AI assistant (Claude) to guide me to the help commands and to write up this README.
+I used an AI assistant to help me with some codes and yes it's Claude.
